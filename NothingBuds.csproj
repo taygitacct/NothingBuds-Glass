@@ -1,0 +1,165 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NothingBuds</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net9.0-windows7.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationDefinition Remove="NothingBuds\App.xaml" />
+    <ApplicationDefinition Include="NothingBuds\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
+    <Page Remove="NothingBuds\MainWindow.xaml" />
+    <Page Include="NothingBuds\MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindow.xaml" />
+    <Resource Remove="assets\buds\crobat_black.png" />
+    <Resource Remove="assets\buds\crobat_white.png" />
+    <Resource Remove="assets\buds\donphan_black_left.png" />
+    <Resource Remove="assets\buds\donphan_black_right.png" />
+    <Resource Remove="assets\buds\donphan_orange_left.png" />
+    <Resource Remove="assets\buds\donphan_orange_right.png" />
+    <Resource Remove="assets\buds\donphan_white_left.png" />
+    <Resource Remove="assets\buds\donphan_white_right.png" />
+    <Resource Remove="assets\buds\ear_color_black_left.png" />
+    <Resource Remove="assets\buds\ear_color_black_right.png" />
+    <Resource Remove="assets\buds\ear_color_white_left.png" />
+    <Resource Remove="assets\buds\ear_color_white_right.png" />
+    <Resource Remove="assets\buds\ear_color_yellow_left.png" />
+    <Resource Remove="assets\buds\ear_color_yellow_right.png" />
+    <Resource Remove="assets\buds\ear_corsola_black_left.png" />
+    <Resource Remove="assets\buds\ear_corsola_black_right.png" />
+    <Resource Remove="assets\buds\ear_corsola_orange_left.png" />
+    <Resource Remove="assets\buds\ear_corsola_orange_right.png" />
+    <Resource Remove="assets\buds\ear_corsola_white_left.png" />
+    <Resource Remove="assets\buds\ear_corsola_white_right.png" />
+    <Resource Remove="assets\buds\ear_one_black_left.png" />
+    <Resource Remove="assets\buds\ear_one_black_right.png" />
+    <Resource Remove="assets\buds\ear_one_white_left.png" />
+    <Resource Remove="assets\buds\ear_one_white_right.png" />
+    <Resource Remove="assets\buds\ear_stick_left.png" />
+    <Resource Remove="assets\buds\ear_stick_right.png" />
+    <Resource Remove="assets\buds\ear_twos_black_left.png" />
+    <Resource Remove="assets\buds\ear_twos_black_right.png" />
+    <Resource Remove="assets\buds\ear_twos_white_left.png" />
+    <Resource Remove="assets\buds\ear_twos_white_right.png" />
+    <Resource Remove="assets\buds\ear_two_black_left.png" />
+    <Resource Remove="assets\buds\ear_two_black_right.png" />
+    <Resource Remove="assets\buds\ear_two_white_left.png" />
+    <Resource Remove="assets\buds\ear_two_white_right.png" />
+    <Resource Remove="assets\buds\elekid_black.png" />
+    <Resource Remove="assets\buds\elekid_grey.png" />
+    <Resource Remove="assets\buds\espeon_black_left.png" />
+    <Resource Remove="assets\buds\espeon_black_right.png" />
+    <Resource Remove="assets\buds\espeon_blue_left.png" />
+    <Resource Remove="assets\buds\espeon_blue_right.png" />
+    <Resource Remove="assets\buds\espeon_case.png" />
+    <Resource Remove="assets\buds\espeon_orange_left.png" />
+    <Resource Remove="assets\buds\espeon_orange_right.png" />
+    <Resource Remove="assets\buds\espeon_white_left.png" />
+    <Resource Remove="assets\buds\espeon_white_right.png" />
+    <Resource Remove="assets\buds\flaffy_white_left.png" />
+    <Resource Remove="assets\buds\flaffy_white_right.png" />
+    <Resource Remove="assets\buds\forretress_dark_grey.png" />
+    <Resource Remove="assets\buds\forretress_light_green.png" />
+    <Resource Remove="assets\buds\forretress_light_grey.png" />
+    <Resource Remove="assets\buds\girafarig_black_left.png" />
+    <Resource Remove="assets\buds\girafarig_black_right.png" />
+    <Resource Remove="assets\buds\girafarig_green_left.png" />
+    <Resource Remove="assets\buds\girafarig_green_right.png" />
+    <Resource Remove="assets\buds\girafarig_orange_left.png" />
+    <Resource Remove="assets\buds\girafarig_orange_right.png" />
+    <Resource Remove="assets\buds\gligar_blue_left.png" />
+    <Resource Remove="assets\buds\gligar_blue_right.png" />
+    <Resource Remove="assets\buds\gligar_white_left.png" />
+    <Resource Remove="assets\buds\gligar_white_right.png" />
+    <Resource Remove="assets\buds\hoothoot_black_left.png" />
+    <Resource Remove="assets\buds\hoothoot_black_right.png" />
+    <Resource Remove="assets\buds\hoothoot_orange_left.png" />
+    <Resource Remove="assets\buds\hoothoot_orange_right.png" />
+    <Resource Remove="assets\buds\hoothoot_white_left.png" />
+    <Resource Remove="assets\buds\hoothoot_white_right.png" />
+    <Resource Remove="assets\fonts\inter_variable.ttf" />
+    <Resource Remove="assets\fonts\ndot_55.otf" />
+    <Resource Remove="assets\fonts\ndot_57.otf" />
+    <Resource Remove="assets\fonts\ntype82_regular.otf" />
+    <Resource Include="assets\buds\crobat_black.png" LogicalName="assets/buds/crobat_black.png" />
+    <Resource Include="assets\buds\crobat_white.png" LogicalName="assets/buds/crobat_white.png" />
+    <Resource Include="assets\buds\donphan_black_left.png" LogicalName="assets/buds/donphan_black_left.png" />
+    <Resource Include="assets\buds\donphan_black_right.png" LogicalName="assets/buds/donphan_black_right.png" />
+    <Resource Include="assets\buds\donphan_orange_left.png" LogicalName="assets/buds/donphan_orange_left.png" />
+    <Resource Include="assets\buds\donphan_orange_right.png" LogicalName="assets/buds/donphan_orange_right.png" />
+    <Resource Include="assets\buds\donphan_white_left.png" LogicalName="assets/buds/donphan_white_left.png" />
+    <Resource Include="assets\buds\donphan_white_right.png" LogicalName="assets/buds/donphan_white_right.png" />
+    <Resource Include="assets\buds\ear_color_black_left.png" LogicalName="assets/buds/ear_color_black_left.png" />
+    <Resource Include="assets\buds\ear_color_black_right.png" LogicalName="assets/buds/ear_color_black_right.png" />
+    <Resource Include="assets\buds\ear_color_white_left.png" LogicalName="assets/buds/ear_color_white_left.png" />
+    <Resource Include="assets\buds\ear_color_white_right.png" LogicalName="assets/buds/ear_color_white_right.png" />
+    <Resource Include="assets\buds\ear_color_yellow_left.png" LogicalName="assets/buds/ear_color_yellow_left.png" />
+    <Resource Include="assets\buds\ear_color_yellow_right.png" LogicalName="assets/buds/ear_color_yellow_right.png" />
+    <Resource Include="assets\buds\ear_corsola_black_left.png" LogicalName="assets/buds/ear_corsola_black_left.png" />
+    <Resource Include="assets\buds\ear_corsola_black_right.png" LogicalName="assets/buds/ear_corsola_black_right.png" />
+    <Resource Include="assets\buds\ear_corsola_orange_left.png" LogicalName="assets/buds/ear_corsola_orange_left.png" />
+    <Resource Include="assets\buds\ear_corsola_orange_right.png" LogicalName="assets/buds/ear_corsola_orange_right.png" />
+    <Resource Include="assets\buds\ear_corsola_white_left.png" LogicalName="assets/buds/ear_corsola_white_left.png" />
+    <Resource Include="assets\buds\ear_corsola_white_right.png" LogicalName="assets/buds/ear_corsola_white_right.png" />
+    <Resource Include="assets\buds\ear_one_black_left.png" LogicalName="assets/buds/ear_one_black_left.png" />
+    <Resource Include="assets\buds\ear_one_black_right.png" LogicalName="assets/buds/ear_one_black_right.png" />
+    <Resource Include="assets\buds\ear_one_white_left.png" LogicalName="assets/buds/ear_one_white_left.png" />
+    <Resource Include="assets\buds\ear_one_white_right.png" LogicalName="assets/buds/ear_one_white_right.png" />
+    <Resource Include="assets\buds\ear_stick_left.png" LogicalName="assets/buds/ear_stick_left.png" />
+    <Resource Include="assets\buds\ear_stick_right.png" LogicalName="assets/buds/ear_stick_right.png" />
+    <Resource Include="assets\buds\ear_twos_black_left.png" LogicalName="assets/buds/ear_twos_black_left.png" />
+    <Resource Include="assets\buds\ear_twos_black_right.png" LogicalName="assets/buds/ear_twos_black_right.png" />
+    <Resource Include="assets\buds\ear_twos_white_left.png" LogicalName="assets/buds/ear_twos_white_left.png" />
+    <Resource Include="assets\buds\ear_twos_white_right.png" LogicalName="assets/buds/ear_twos_white_right.png" />
+    <Resource Include="assets\buds\ear_two_black_left.png" LogicalName="assets/buds/ear_two_black_left.png" />
+    <Resource Include="assets\buds\ear_two_black_right.png" LogicalName="assets/buds/ear_two_black_right.png" />
+    <Resource Include="assets\buds\ear_two_white_left.png" LogicalName="assets/buds/ear_two_white_left.png" />
+    <Resource Include="assets\buds\ear_two_white_right.png" LogicalName="assets/buds/ear_two_white_right.png" />
+    <Resource Include="assets\buds\elekid_black.png" LogicalName="assets/buds/elekid_black.png" />
+    <Resource Include="assets\buds\elekid_grey.png" LogicalName="assets/buds/elekid_grey.png" />
+    <Resource Include="assets\buds\espeon_black_left.png" LogicalName="assets/buds/espeon_black_left.png" />
+    <Resource Include="assets\buds\espeon_black_right.png" LogicalName="assets/buds/espeon_black_right.png" />
+    <Resource Include="assets\buds\espeon_blue_left.png" LogicalName="assets/buds/espeon_blue_left.png" />
+    <Resource Include="assets\buds\espeon_blue_right.png" LogicalName="assets/buds/espeon_blue_right.png" />
+    <Resource Include="assets\buds\espeon_case.png" LogicalName="assets/buds/espeon_case.png" />
+    <Resource Include="assets\buds\espeon_orange_left.png" LogicalName="assets/buds/espeon_orange_left.png" />
+    <Resource Include="assets\buds\espeon_orange_right.png" LogicalName="assets/buds/espeon_orange_right.png" />
+    <Resource Include="assets\buds\espeon_white_left.png" LogicalName="assets/buds/espeon_white_left.png" />
+    <Resource Include="assets\buds\espeon_white_right.png" LogicalName="assets/buds/espeon_white_right.png" />
+    <Resource Include="assets\buds\flaffy_white_left.png" LogicalName="assets/buds/flaffy_white_left.png" />
+    <Resource Include="assets\buds\flaffy_white_right.png" LogicalName="assets/buds/flaffy_white_right.png" />
+    <Resource Include="assets\buds\forretress_dark_grey.png" LogicalName="assets/buds/forretress_dark_grey.png" />
+    <Resource Include="assets\buds\forretress_light_green.png" LogicalName="assets/buds/forretress_light_green.png" />
+    <Resource Include="assets\buds\forretress_light_grey.png" LogicalName="assets/buds/forretress_light_grey.png" />
+    <Resource Include="assets\buds\girafarig_black_left.png" LogicalName="assets/buds/girafarig_black_left.png" />
+    <Resource Include="assets\buds\girafarig_black_right.png" LogicalName="assets/buds/girafarig_black_right.png" />
+    <Resource Include="assets\buds\girafarig_green_left.png" LogicalName="assets/buds/girafarig_green_left.png" />
+    <Resource Include="assets\buds\girafarig_green_right.png" LogicalName="assets/buds/girafarig_green_right.png" />
+    <Resource Include="assets\buds\girafarig_orange_left.png" LogicalName="assets/buds/girafarig_orange_left.png" />
+    <Resource Include="assets\buds\girafarig_orange_right.png" LogicalName="assets/buds/girafarig_orange_right.png" />
+    <Resource Include="assets\buds\gligar_blue_left.png" LogicalName="assets/buds/gligar_blue_left.png" />
+    <Resource Include="assets\buds\gligar_blue_right.png" LogicalName="assets/buds/gligar_blue_right.png" />
+    <Resource Include="assets\buds\gligar_white_left.png" LogicalName="assets/buds/gligar_white_left.png" />
+    <Resource Include="assets\buds\gligar_white_right.png" LogicalName="assets/buds/gligar_white_right.png" />
+    <Resource Include="assets\buds\hoothoot_black_left.png" LogicalName="assets/buds/hoothoot_black_left.png" />
+    <Resource Include="assets\buds\hoothoot_black_right.png" LogicalName="assets/buds/hoothoot_black_right.png" />
+    <Resource Include="assets\buds\hoothoot_orange_left.png" LogicalName="assets/buds/hoothoot_orange_left.png" />
+    <Resource Include="assets\buds\hoothoot_orange_right.png" LogicalName="assets/buds/hoothoot_orange_right.png" />
+    <Resource Include="assets\buds\hoothoot_white_left.png" LogicalName="assets/buds/hoothoot_white_left.png" />
+    <Resource Include="assets\buds\hoothoot_white_right.png" LogicalName="assets/buds/hoothoot_white_right.png" />
+    <Resource Include="assets\fonts\inter_variable.ttf" LogicalName="assets/fonts/inter_variable.ttf" />
+    <Resource Include="assets\fonts\ndot_55.otf" LogicalName="assets/fonts/ndot_55.otf" />
+    <Resource Include="assets\fonts\ndot_57.otf" LogicalName="assets/fonts/ndot_57.otf" />
+    <Resource Include="assets\fonts\ntype82_regular.otf" LogicalName="assets/fonts/ntype82_regular.otf" />
+  </ItemGroup>
+  <ItemGroup />
+</Project>

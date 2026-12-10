@@ -1,0 +1,198 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="NothingBuds.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="NothingBuds" Height="1035" Width="1040" MinHeight="600" MinWidth="840" WindowStartupLocation="CenterScreen" Background="#5506080A" Foreground="#FFFFFFFF" xmlns:nothingbuds="clr-namespace:NothingBuds;assembly=NothingBuds" PreviewKeyDown="Window_PreviewKey">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="18">
+    <StackPanel>
+      <Grid Margin="0,0,0,14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Ellipse Width="10" Height="10" Fill="{StaticResource RedBrush}" Margin="0,0,10,0" VerticalAlignment="Center" />
+            <TextBlock Text="NOTHING(BUDS)" FontFamily="{StaticResource NDot}" FontSize="26" Foreground="#FFFFFFFF" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock Text="Unofficial on-device companion &#x00B7; 100% local" Foreground="{StaticResource MutedBrush}" Margin="20,2,0,0" FontSize="12" />
+        </StackPanel>
+        <Button Name="RefreshButton" Grid.Column="1" Content="Refresh" VerticalAlignment="Center" Margin="12,0,0,0" Click="Refresh_Click" />
+      </Grid>
+      <GroupBox Name="DeviceSwitcherPanel" Visibility="Collapsed" Header="Active device">
+        <ComboBox Name="DeviceCombo" DisplayMemberPath="Name" SelectionChanged="DeviceCombo_SelectionChanged" DropDownOpened="DeviceCombo_Opened" DropDownClosed="DeviceCombo_Closed" PreviewKeyDown="Combo_EscMark" />
+      </GroupBox>
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="14" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Column: Device Hero, Noise Cancellation, Remembered Devices -->
+        <StackPanel Grid.Column="0">
+          <StackPanel Name="DeviceControls">
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="24" Padding="20" Margin="0,0,0,14">
+              <StackPanel>
+                <TextBlock Name="DeviceNameText" Text="No device" FontFamily="{StaticResource Serif}" FontSize="26" Foreground="#FFFFFFFF" TextWrapping="Wrap" />
+                <TextBlock Name="StatusText" Text="Disconnected" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,4,0,0" />
+                <TextBlock Name="FirmwareText" Text="Firmware: &#x2014;" Foreground="{StaticResource MutedBrush}" FontSize="13" />
+                <Grid Name="BudPairGrid" Margin="0,10,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                  </Grid.ColumnDefinitions>
+                  <Image Name="BudImgL" Grid.Column="0" Height="120" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Source="Assets/Buds/espeon_black_left.png" />
+                  <Image Name="BudImgR" Grid.Column="1" Height="120" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Source="Assets/Buds/espeon_black_right.png" />
+                </Grid>
+                <Image Name="BudImgSingle" Height="120" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,10,0,6" Visibility="Collapsed" />
+                <StackPanel Name="ColorDots" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                <Grid Margin="0,6,0,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                    <ProgressBar Name="BattBarL" Minimum="0" Maximum="100" Value="0" />
+                    <TextBlock Margin="0,6,0,0" FontSize="15">
+                      <Run Text="L " Foreground="{StaticResource MutedBrush}" />
+                      <Run Name="BattLRun" Text="&#x2014;" />
+                    </TextBlock>
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                    <ProgressBar Name="BattBarR" Minimum="0" Maximum="100" Value="0" />
+                    <TextBlock Margin="0,6,0,0" FontSize="15">
+                      <Run Text="R " Foreground="{StaticResource MutedBrush}" />
+                      <Run Name="BattRRun" Text="&#x2014;" />
+                    </TextBlock>
+                  </StackPanel>
+                </Grid>
+                <TextBlock Name="BattCaseText" Text="" FontSize="12" Foreground="{StaticResource FaintBrush}" Margin="0,4,0,0" />
+              </StackPanel>
+            </Border>
+            <GroupBox Name="NoiseCard" Header="Noise Cancellation">
+              <StackPanel>
+                <TextBlock Name="AncSub" Text="&#x2014;" FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8" />
+                <UniformGrid Columns="3">
+                  <RadioButton Name="AncNc" GroupName="ANCMODE" CommandParameter="NC" Tag="&#x25C9;" Style="{StaticResource AncCircle}" Checked="AncMode_Checked">
+                    <TextBlock TextAlignment="Center">Noise<LineBreak />Cancellation</TextBlock>
+                  </RadioButton>
+                  <RadioButton Name="AncTr" GroupName="ANCMODE" CommandParameter="TR" Tag="&#x25CC;" Style="{StaticResource AncCircle}" Checked="AncMode_Checked">
+                    <TextBlock TextAlignment="Center">Transparency</TextBlock>
+                  </RadioButton>
+                  <RadioButton Name="AncOff" GroupName="ANCMODE" CommandParameter="OFF" Tag="&#x2298;" Style="{StaticResource AncCircle}" Checked="AncMode_Checked">
+                    <TextBlock TextAlignment="Center">Off</TextBlock>
+                  </RadioButton>
+                </UniformGrid>
+                <UniformGrid Name="AncLevelRow" Columns="4" Margin="0,10,0,0">
+                  <RadioButton Name="LvlLow" Content="Low" GroupName="ANCLEVEL" Tag="3" Style="{StaticResource AncLevel}" Checked="AncLevel_Checked" />
+                  <RadioButton Name="LvlMid" Content="Mid" GroupName="ANCLEVEL" Tag="5" Style="{StaticResource AncLevel}" Checked="AncLevel_Checked" />
+                  <RadioButton Name="LvlHigh" Content="High" GroupName="ANCLEVEL" Tag="4" Style="{StaticResource AncLevel}" Checked="AncLevel_Checked" />
+                  <RadioButton Name="LvlAdapt" Content="Adaptive" GroupName="ANCLEVEL" Tag="6" Style="{StaticResource AncLevel}" Checked="AncLevel_Checked" />
+                </UniformGrid>
+              </StackPanel>
+            </GroupBox>
+          </StackPanel>
+          <GroupBox Header="Remembered devices &#x00B7; auto-connect">
+            <StackPanel>
+              <ListBox Name="RememberedList" Height="70" />
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Name="AddDeviceButton" Content="Add device" Width="150" Click="AddDevice_Click" />
+                <Button Name="RemoveDeviceButton" Content="Forget" Width="130" Style="{StaticResource SecondaryButton}" Click="RemoveDevice_Click" />
+              </StackPanel>
+              <TextBlock Name="ScanStatus" Text="" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,6,0,0" FontSize="12" />
+              <ListBox Name="ScanResults" Height="70" Visibility="Collapsed" />
+            </StackPanel>
+          </GroupBox>
+        </StackPanel>
+
+        <!-- Right Column: Ultra Bass, Toggles & Equaliser, Find My Buds, Controls -->
+        <StackPanel Grid.Column="2">
+          <StackPanel IsEnabled="{Binding IsEnabled, ElementName=DeviceControls}">
+            <GroupBox Name="BassCard" Header="Ultra bass">
+              <StackPanel>
+                <TextBlock Name="BassSub" Text="&#x2014;" FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,10" />
+                <Grid VerticalAlignment="Center">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <CheckBox Name="BassEnable" Grid.Column="0" VerticalAlignment="Center" Checked="Bass_Changed" Unchecked="Bass_Changed" />
+                  <Grid Name="BassTrack" Column="1" Margin="14,0,0,0" Height="34" Background="#00FFFFFF" Cursor="Hand" VerticalAlignment="Center" PreviewMouseLeftButtonDown="BassTrack_Press" PreviewMouseMove="BassTrack_Move" PreviewMouseLeftButtonUp="BassTrack_Release" SizeChanged="BassTrack_Resize">
+                    <Border Height="34" CornerRadius="17" Background="{StaticResource Card2Brush}" />
+                    <Canvas Name="BassDots" IsHitTestVisible="False" />
+                    <Border Name="BassFill" Height="22" CornerRadius="11" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5.67,0,0,0" Width="22" IsHitTestVisible="False" />
+                  </Grid>
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+            <Grid Margin="0,0,0,14">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Border Grid.Column="0" Grid.Row="0" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="24" Padding="20" Margin="0,0,7,0" MinWidth="185" VerticalAlignment="Stretch">
+                <StackPanel VerticalAlignment="Center">
+                  <CheckBox Name="LatencyCheck" Content="Low lag mode" Checked="Latency_Changed" Unchecked="Latency_Changed" />
+                  <CheckBox Name="InEarCheck" Content="In-ear detection" Checked="InEar_Changed" Unchecked="InEar_Changed" />
+                  <CheckBox Name="PersonalAncCheck" Content="Personalized ANC" Visibility="Collapsed" Checked="PersonalAnc_Changed" Unchecked="PersonalAnc_Changed" />
+                </StackPanel>
+              </Border>
+              <GroupBox Name="EqCard" Grid.Column="1" Grid.Row="0" Header="Equaliser" Margin="7,0,0,0">
+                <StackPanel>
+                  <StackPanel Name="EqPresetBox" SizeChanged="EqPresetBox_Resize" />
+                  <Grid Name="EqSliders" Visibility="Collapsed" Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition />
+                      <ColumnDefinition />
+                      <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                      <TextBlock Name="EqValBass" Text="0" FontFamily="{StaticResource NDot}" FontSize="16" Foreground="#FFFFFFFF" HorizontalAlignment="Center" />
+                      <Grid Name="EqTrackBass" Width="17" Height="150" Margin="0,8,0,0" Background="#00FFFFFF" Cursor="Hand" HorizontalAlignment="Center" Tag="B" PreviewMouseLeftButtonDown="EqTrack_Press" PreviewMouseMove="EqTrack_Move" PreviewMouseLeftButtonUp="EqTrack_Release" SizeChanged="EqTrack_Resize">
+                        <Border Width="17" Height="150" CornerRadius="8.5" Background="{StaticResource Card2Brush}" />
+                        <Canvas Name="EqDotsBass" IsHitTestVisible="False" />
+                        <Border Name="EqFillBass" Width="11" Height="11" CornerRadius="5.5" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" IsHitTestVisible="False" />
+                      </Grid>
+                      <TextBlock Text="Bass" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                      <TextBlock Name="EqValMid" Text="0" FontFamily="{StaticResource NDot}" FontSize="16" Foreground="#FFFFFFFF" HorizontalAlignment="Center" />
+                      <Grid Name="EqTrackMid" Width="17" Height="150" Margin="0,8,0,0" Background="#00FFFFFF" Cursor="Hand" HorizontalAlignment="Center" Tag="M" PreviewMouseLeftButtonDown="EqTrack_Press" PreviewMouseMove="EqTrack_Move" PreviewMouseLeftButtonUp="EqTrack_Release" SizeChanged="EqTrack_Resize">
+                        <Border Width="17" Height="150" CornerRadius="8.5" Background="{StaticResource Card2Brush}" />
+                        <Canvas Name="EqDotsMid" IsHitTestVisible="False" />
+                        <Border Name="EqFillMid" Width="11" Height="11" CornerRadius="5.5" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" IsHitTestVisible="False" />
+                      </Grid>
+                      <TextBlock Text="Mid" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                      <TextBlock Name="EqValTreble" Text="0" FontFamily="{StaticResource NDot}" FontSize="16" Foreground="#FFFFFFFF" HorizontalAlignment="Center" />
+                      <Grid Name="EqTrackTreble" Width="17" Height="150" Margin="0,8,0,0" Background="#00FFFFFF" Cursor="Hand" HorizontalAlignment="Center" Tag="T" PreviewMouseLeftButtonDown="EqTrack_Press" PreviewMouseMove="EqTrack_Move" PreviewMouseLeftButtonUp="EqTrack_Release" SizeChanged="EqTrack_Resize">
+                        <Border Width="17" Height="150" CornerRadius="8.5" Background="{StaticResource Card2Brush}" />
+                        <Canvas Name="EqDotsTreble" IsHitTestVisible="False" />
+                        <Border Name="EqFillTreble" Width="11" Height="11" CornerRadius="5.5" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" IsHitTestVisible="False" />
+                      </Grid>
+                      <TextBlock Text="Treble" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                    </StackPanel>
+                  </Grid>
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Name="FindCard" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2" Header="Find my buds" Margin="0,14,0,0">
+                <UniformGrid Name="FindButtons" Columns="3" Rows="1">
+                  <Button Name="RingL" Content="Ring left" Margin="4" Style="{StaticResource SecondaryButton}" Click="RingL_Click" />
+                  <Button Name="RingR" Content="Ring right" Margin="4" Style="{StaticResource SecondaryButton}" Click="RingR_Click" />
+                  <Button Name="RingStop" Content="Stop" Margin="4" Style="{StaticResource DangerButton}" Click="RingStop_Click" />
+                </UniformGrid>
+              </GroupBox>
+            </Grid>
+          </StackPanel>
+          <GroupBox Header="Controls">
+            <CheckBox Name="AutoStartCheck" Content="Start with Windows (tray)" Checked="AutoStart_Changed" Unchecked="AutoStart_Changed" />
+          </GroupBox>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</Window>
+
