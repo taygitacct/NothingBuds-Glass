@@ -1,3 +1,21 @@
+NothingBuds Glass
+
+A Windows 11 companion app for Nothing and CMF audio devices, updated with a translucent Acrylic glass interface, live Windows accent color integration, a two-column desktop layout, and expanded device connection support.
+
+Author: Gemini
+
+Features
+
+Windows 11 Acrylic Backdrop: Translucent dark-glass surfaces (DWMWA_SYSTEMBACKDROP_TYPE) paired with Nothing's typography (NDot, NType, Inter) and Nothing Red (#D71921) status accents.
+
+Live Windows Accent Colors: Automatically syncs active toggles, Noise Cancellation controls, battery bars, and Ultra Bass / Equaliser faders with your Windows accent color (with automatic light/dark contrast for labels).
+
+Two-Column Desktop Layout: Sized (1040×1000) to display device status, Noise Cancellation, Ultra Bass, Equaliser, Find My Buds, and Remembered Devices on one screen without scrolling.
+
+Persistent Window: Remains visible when switching apps and minimizes to the system tray only when you click Minimize or Close.
+
+Expanded Device Discovery & RFCOMM Fallback: Matches paired Bluetooth devices against DeviceCatalog (including CMF Buds Neo) and automatically scans RFCOMM channels 1–30 if the default channel 15 times out.
+
 Supported Devices
 
 Supports Nothing and CMF audio devices defined in DeviceCatalog.cs, including:
